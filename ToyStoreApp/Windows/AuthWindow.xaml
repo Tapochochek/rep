@@ -1,0 +1,176 @@
+<Window x:Class="ToyStoreApp.Windows.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ООО «МирИгрушек» — Вход в систему"
+        Width="620" Height="420"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Resources/icon.ico"
+        ResizeMode="CanMinimize"
+        Background="#FFFFFF">
+
+    <Border>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Левая декоративная панель -->
+                <ColumnDefinition Width="230"/>
+                <!-- Правая панель с формой -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ══ Левая панель: логотип и название ══ -->
+            <Border Grid.Column="0" Background="#DEB887">
+                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Margin="20">
+
+                    <!-- Логотип -->
+                    <Border Background="#FFFFFF"
+                            CornerRadius="60"
+                            Width="110" Height="110"
+                            Margin="0,0,0,18">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#C8A070"
+                                              BlurRadius="18"
+                                              ShadowDepth="0"
+                                              Opacity="0.55"/>
+                        </Border.Effect>
+                        <Image Source="/Resources/icon.png"
+                               Width="78" Height="78"
+                               Stretch="Uniform"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Название -->
+                    <TextBlock Text="ООО"
+                               FontFamily="Arial"
+                               FontSize="12"
+                               Foreground="#5C3D00"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,2"/>
+                    <TextBlock Text="МирИгрушек"
+                               FontFamily="Arial"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#3B2500"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+
+                    <!-- Разделитель -->
+                    <Border Height="1"
+                            Background="#C8A070"
+                            Margin="20,14,20,14"
+                            Opacity="0.6"/>
+
+                    <TextBlock Text="Информационная&#x0a;система"
+                               FontFamily="Arial"
+                               FontSize="11"
+                               Foreground="#6B4800"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               LineHeight="16"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ══ Правая панель: форма входа ══ -->
+            <Border Grid.Column="1"
+                    Background="#FFFFFF"
+                    Padding="36,32,36,28">
+                <StackPanel VerticalAlignment="Center">
+
+                    <!-- Заголовок формы -->
+                    <TextBlock Text="Вход в систему"
+                               FontFamily="Arial"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="#2B1A00"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="Введите учётные данные для входа"
+                               FontFamily="Arial"
+                               FontSize="11"
+                               Foreground="#999"
+                               Margin="0,0,0,26"/>
+
+                    <!-- Поле: Логин -->
+                    <TextBlock Text="Логин"
+                               FontFamily="Arial"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#555"
+                               Margin="0,0,0,5"/>
+                    <Border BorderBrush="#DDCCAA"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Background="#FFFDF8"
+                            Margin="0,0,0,16">
+                        <TextBox x:Name="LoginBox"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 Padding="10,8"
+                                 FontFamily="Arial"
+                                 FontSize="13"/>
+                    </Border>
+
+                    <!-- Поле: Пароль -->
+                    <TextBlock Text="Пароль"
+                               FontFamily="Arial"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#555"
+                               Margin="0,0,0,5"/>
+                    <Border BorderBrush="#DDCCAA"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Background="#FFFDF8"
+                            Margin="0,0,0,24">
+                        <PasswordBox x:Name="PasswordBox"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     Padding="10,8"
+                                     FontFamily="Arial"
+                                     FontSize="13"/>
+                    </Border>
+
+                    <!-- Кнопка «Войти» -->
+                    <Button Content="Войти"
+                            Style="{StaticResource AccentButton}"
+                            Height="40"
+                            FontSize="14"
+                            IsDefault="True"
+                            Margin="0,0,0,10"
+                            Click="LoginButton_Click"/>
+
+                    <!-- Разделитель -->
+                    <Grid Margin="0,2,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Height="1"
+                                Background="#E8E0D0"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="или"
+                                   FontFamily="Arial"
+                                   FontSize="11"
+                                   Foreground="#BBB"
+                                   Margin="10,0"/>
+                        <Border Grid.Column="2" Height="1"
+                                Background="#E8E0D0"
+                                VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Кнопка гостя -->
+                    <Button Content="Продолжить как гость (только просмотр)"
+                            Style="{StaticResource SecondaryButton}"
+                            Height="36"
+                            FontSize="12"
+                            Click="GuestButton_Click"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

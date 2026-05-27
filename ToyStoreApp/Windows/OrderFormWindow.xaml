@@ -1,0 +1,66 @@
+<Window x:Class="ToyStoreApp.Windows.OrderFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ООО «МирИгрушек» — Редактирование заказа"
+        Width="540" Height="510"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Resources/icon.ico"
+        ResizeMode="CanMinimize">
+    <DockPanel Margin="20">
+        <TextBlock x:Name="TitleText" DockPanel.Dock="Top"
+                   FontSize="16" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,5,0,15"/>
+
+        <Border DockPanel.Dock="Bottom" Padding="0,15,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="✗ Отмена" Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,8,0" Click="CancelButton_Click"/>
+                <Button Content="✓ Сохранить" Style="{StaticResource AccentButton}"
+                        Click="SaveButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label    x:Name="IdLabel"   Grid.Row="0" Grid.Column="0" Content="ID заказа:" FontWeight="Bold"/>
+            <TextBox  x:Name="IdBox"     Grid.Row="0" Grid.Column="1" Margin="0,3"
+                      IsReadOnly="True" Background="#EEE"/>
+
+            <Label   Grid.Row="1" Grid.Column="0" Content="Артикул заказа:" FontWeight="Bold"/>
+            <TextBox x:Name="ArticleBox" Grid.Row="1" Grid.Column="1" Margin="0,3"/>
+
+            <Label    Grid.Row="2" Grid.Column="0" Content="Статус заказа:" FontWeight="Bold"/>
+            <ComboBox x:Name="StatusBox" Grid.Row="2" Grid.Column="1" Margin="0,3"/>
+
+            <Label    Grid.Row="3" Grid.Column="0" Content="Адрес пункта выдачи:" FontWeight="Bold"/>
+            <ComboBox x:Name="PickupBox" Grid.Row="3" Grid.Column="1" Margin="0,3"/>
+
+            <Label    Grid.Row="4" Grid.Column="0" Content="Клиент:" FontWeight="Bold"/>
+            <ComboBox x:Name="ClientBox" Grid.Row="4" Grid.Column="1" Margin="0,3"/>
+
+            <Label   Grid.Row="5" Grid.Column="0" Content="Дата заказа (ГГГГ-ММ-ДД):" FontWeight="Bold"/>
+            <TextBox x:Name="OrderDateBox" Grid.Row="5" Grid.Column="1" Margin="0,3"/>
+
+            <Label   Grid.Row="6" Grid.Column="0" Content="Дата выдачи (ГГГГ-ММ-ДД):" FontWeight="Bold"/>
+            <TextBox x:Name="DeliveryDateBox" Grid.Row="6" Grid.Column="1" Margin="0,3"/>
+
+            <Label   Grid.Row="7" Grid.Column="0" Content="Код для получения:" FontWeight="Bold"/>
+            <TextBox x:Name="CodeBox" Grid.Row="7" Grid.Column="1" Margin="0,3"/>
+        </Grid>
+    </DockPanel>
+</Window>
